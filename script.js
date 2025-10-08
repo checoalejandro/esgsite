@@ -310,6 +310,15 @@
     updateWAHref();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      
+      // Track conversion event
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-17627878956/cUaGCO6Th6kbEKys0NVB',
+          'transaction_id': Date.now().toString() // Use timestamp as unique transaction ID
+        });
+      }
+      
       // Build message and open WhatsApp with the current form content
       const text = buildWAMessage();
       const url = `https://wa.me/${waPhone}?text=${text}`;
